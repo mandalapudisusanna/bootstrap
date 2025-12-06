@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Bootstrap ProgressBar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" 
+          crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" 
+            crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="m-4">
+        <!-- Progress bar -->
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped" style="min-width:20px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery script -->
+    <script>
+        var i = 0;
+        function makeProgress() {
+            if (i < 100) {
+                i=i+1;
+                $(".progress-bar").css("width", i + "%").text(i + "%");
+                setTimeout("makeProgress()", 100); // repeat after 100ms
+            }
+        }
+        makeProgress();
+    </script>
+</body>
+</html>
